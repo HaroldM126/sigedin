@@ -169,7 +169,7 @@ export default function RequestsPage() {
             <input
               type="search"
               aria-label="Buscar por radicado o descripción"
-              className="field pl-9"
+              className="field field-search"
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               placeholder="Buscar por radicado o motivo..."

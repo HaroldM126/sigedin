@@ -152,7 +152,7 @@ export default function SocialHoursPage() {
               <input
                 type="search"
                 aria-label="Buscar proyecto o supervisor"
-                className="field pl-8 text-sm"
+                className="field field-search text-sm"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 placeholder="Proyecto o supervisor..."

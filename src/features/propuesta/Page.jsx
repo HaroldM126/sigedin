@@ -158,7 +158,7 @@ export default function ProposalPage() {
               <Search size={16} className="muted pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="search"
-                className="field pl-9"
+                className="field field-search"
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 placeholder="Código, título o asesor..."
