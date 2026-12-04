@@ -1,4 +1,4 @@
-﻿import { expect, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 const routes = [
   ['Req. Inscripción y Matrícula', 'Requisitos'],
@@ -99,4 +99,33 @@ test('abre ambos indicadores y descarga el horario completo desde una vista filt
   expect(content).toMatch(/^%PDF-/)
   expect(content).toContain('Lunes')
   expect(content).toContain('Sábado')
+})
+
+test('verifica funcionalidad de propuesta, horas sociales, solicitudes y paz y salvo', async ({ page }) => {
+  await page.goto('/propuesta-de-grado')
+  await page.getByRole('button', { name: 'Inscribir nueva propuesta' }).click()
+  await page.getByLabel('Título de la propuesta *').fill('Sistema web de apoyo académico estudiantil ITP')
+  await page.getByLabel('Resumen y objetivo general *').fill('Plataforma web responsiva para seguimiento de tutorías estudiantiles.')
+  await page.getByRole('button', { name: 'Radicar propuesta' }).click()
+  await expect(page.getByText('Sistema web de apoyo académico estudiantil ITP')).toBeVisible()
+
+  await page.goto('/horas-sociales')
+  await expect(page.getByRole('progressbar', { name: /Horas sociales/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Postularme' }).first().click()
+  await expect(page.getByRole('button', { name: 'Ya estás inscrito' }).first()).toBeVisible()
+
+  await page.goto('/solicitudes')
+  await page.getByRole('button', { name: 'Nueva solicitud' }).click()
+  await page.getByRole('button', { name: /Reserva de equipo de cómputo/ }).click()
+  await page.getByLabel('Detalle de la solicitud *').fill('Necesito equipo en sala 3 con Node.js para práctica.')
+  await page.getByRole('button', { name: 'Enviar solicitud' }).click()
+  await expect(page.getByText(/Reserva para el .*Necesito equipo en sala 3/)).toBeVisible()
+
+  await page.goto('/paz-y-salvo')
+  await expect(page.getByRole('heading', { name: 'Almacén', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Laboratorio TIC', exact: true })).toBeVisible()
+  await page.getByLabel(/Matrícula \/ Periodo/).selectOption('mat-2026-1')
+  await expect(page.getByRole('button', { name: 'Generar Paz y Salvo PDF' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Simular pago' }).click()
+  await expect(page.getByRole('button', { name: 'Generar Paz y Salvo PDF' })).toBeEnabled()
 })
