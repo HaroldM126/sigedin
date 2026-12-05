@@ -2,9 +2,9 @@
 import { FileQuestion } from 'lucide-react'
 import { Placeholder } from '../shared/ui'
 import { Layout } from './Layout'
-import { navigation } from './navigation'
+import { navigation, profileRoute } from './navigation'
 
-const modules = navigation.flatMap(item => item.children ?? [item])
+const modules = [...navigation.flatMap(item => item.children ?? [item]), profileRoute]
 
 export function App() {
   return (

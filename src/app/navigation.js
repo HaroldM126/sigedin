@@ -10,6 +10,9 @@ import ProposalPage from '../features/propuesta/Page'
 import SocialHoursPage from '../features/horas-sociales/Page'
 import RequestsPage from '../features/solicitudes/Page'
 import ClearancePage from '../features/paz-y-salvo/Page'
+import ProfilePage from '../features/mis-datos/Page'
+
+export const profileRoute = { path: '/mis-datos', label: 'Mis datos', title: 'Mis datos', Page: ProfilePage }
 
 export const navigation = [
   { path: '/', label: 'Inicio', title: 'Inicio', icon: House, Page: HomePage },
