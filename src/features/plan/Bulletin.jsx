@@ -1,5 +1,6 @@
 ﻿import { ChevronDown } from 'lucide-react'
 import { Badge } from '../../shared/ui'
+import { unitStatuses } from './data'
 
 export default function Bulletin({ semester }) {
   return (
@@ -20,7 +21,7 @@ export default function Bulletin({ semester }) {
               <th scope="row">{unit.name}<small className="muted">{unit.code} · {unit.period}</small></th>
               <td>{unit.credits}</td>
               <td>{unit.grade ?? '—'}</td>
-              <td><Badge tone={unit.grade === null ? 'current' : 'success'}>{unit.grade === null ? 'En curso' : 'Aprobada'}</Badge></td>
+              <td><Badge tone={unit.status === 'approved' ? 'success' : unit.status}>{unitStatuses[unit.status]}</Badge></td>
             </tr>
           ))}
         </tbody>
