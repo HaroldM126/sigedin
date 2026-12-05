@@ -1,7 +1,7 @@
 ﻿import { useRef, useState } from 'react'
 import { ChevronDown, ChevronsLeft, ChevronsRight, GraduationCap, Menu, Moon, Sun, X } from 'lucide-react'
 import { NavLink, Outlet, matchPath, useLocation } from 'react-router-dom'
-import { navigation } from './navigation'
+import { navigation, profileRoute } from './navigation'
 import { student } from '../shared/student'
 import { useTheme } from '../shared/useTheme'
 
@@ -63,7 +63,7 @@ export function Layout() {
   const [compact, setCompact] = useState(false)
   const drawer = useRef(null)
   const { pathname } = useLocation()
-  const title = navigation.flatMap(item => item.children ?? [item])
+  const title = [...navigation.flatMap(item => item.children ?? [item]), profileRoute]
     .find(item => matchPath(item.path, pathname))?.title ?? 'Página no encontrada'
   const closeDrawer = () => drawer.current.close()
 
@@ -95,6 +95,10 @@ export function Layout() {
               <p className="muted">{student.code} · Estudiante</p>
               <p>{student.program}</p>
               <p className="muted">{student.semester} · {student.period}</p>
+              <NavLink className="button outline mt-3" to={profileRoute.path}
+                onClick={event => { event.currentTarget.closest('details').open = false }}>
+                {profileRoute.label}
+              </NavLink>
             </div>
           </details>
         </header>
