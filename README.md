@@ -1,4 +1,4 @@
-﻿# SIGEDIN Académico
+# SIGEDIN Académico
 
 Base frontend local del taller para el rol Estudiante. Las vistas usan datos ficticios.
 
@@ -41,4 +41,8 @@ Las pruebas guardan capturas en `test-results/`. Para probar con una instalació
 - Requisitos con progreso descriptivo, documentos de ejemplo y revisión completada.
 - Plan con encabezado adaptable, boletines por semestre y navegación por semestre en la malla provisional.
 - Temas claro y oscuro con persistencia local, perfil ficticio y navegación adaptable.
-- Vistas provisionales para Registro de unidades y los demás módulos pendientes. La valoración y las dependencias de la malla quedan para etapas posteriores.
+- **Inscribir Propuesta Grado** (`src/features/propuesta/`): convocatorias 2026 actualizadas, formulario modal de radicación con `localStorage`, seguimiento por 4 etapas, filtros y observaciones.
+- **Horas sociales (Ciecyt)** (`src/features/horas-sociales/`): barra de progreso sobre 60 h, filtros, tarjetas móviles con supervisor visible, descarga de certificado PDF (`jsPDF`) y postulación a convocatorias abiertas.
+- **Solicitudes** (`src/features/solicitudes/`): filtros por estado/tipo/búsqueda, observaciones visibles en rechazos, vista previa de adjuntos y formulario dinámico por tipo de trámite.
+- **Paz y Salvo** (`src/features/paz-y-salvo/`): estado de las 7 dependencias institucionales, simulación de regularización en `2026-1` y generación de certificado digital PDF (`jsPDF`).
+- Vista provisional únicamente para Registro de unidades y horario (`Pronto`).
